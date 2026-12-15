@@ -1,0 +1,140 @@
+// enum ChartTab { insights, rashis, dasha, nakshatra, yogas }
+
+
+  // ChartTab _selectedTab = ChartTab.insights;
+
+
+    CustomTabSelectorWidget<ChartTab>(
+                padding: EdgeInsets.symmetric(
+                  vertical: AppSizes.verticalPadding,
+                ),
+                items: ChartTab.values,
+
+                selectedItem: _selectedTab,
+
+                // TAB LABEL
+                labelBuilder: (ChartTab item) {
+                  switch (item) {
+                    case ChartTab.insights:
+                      return 'Insights';
+
+                    case ChartTab.rashis:
+                      return 'Rashis';
+
+                    case ChartTab.dasha:
+                      return 'Dasha';
+
+                    case ChartTab.nakshatra:
+                      return 'Nakshatra';
+
+                    case ChartTab.yogas:
+                      return 'Yogas';
+                  }
+                },
+
+                // TAB ICON
+                iconBuilder: (ChartTab item) {
+                  switch (item) {
+                    case ChartTab.insights:
+                      return Icons.insights_outlined;
+
+                    case ChartTab.rashis:
+                      return Icons.public_outlined;
+
+                    case ChartTab.dasha:
+                      return Icons.timeline_outlined;
+
+                    case ChartTab.nakshatra:
+                      return Icons.stars_outlined;
+
+                    case ChartTab.yogas:
+                      return Icons.auto_awesome_outlined;
+                  }
+                },
+
+                // TAB CHANGE
+                onChanged: (ChartTab value) {
+                  setState(() {
+                    _selectedTab = value;
+                  });
+                },
+
+                // SPACING
+                // spacing: AppSizes.w8,
+                tabHeight: AppSizes.h32,
+                tabWidth: AppSizes.w120,
+                tabPadding: EdgeInsets.symmetric(
+                  horizontal: AppSizes.p2,
+                  vertical: AppSizes.p6,
+                ),
+
+                // SHAPE
+                borderRadius: AppSizes.radius8,
+
+                borderWidth: AppSizes.thinStroke,
+
+                // TEXT
+                fontSize: 12.sp,
+
+                selectedFontWeight: AppTextStyles.bold,
+
+                unselectedFontWeight: AppTextStyles.medium,
+
+                // ICON
+                iconSize: AppSizes.icon18,
+
+                iconTextSpacing: AppSizes.space8,
+
+                // COLORS
+                backgroundColor: AppColors.background,
+
+                selectedBackgroundColor: AppColors.gold15,
+
+                borderColor: AppColors.outline.withValues(alpha: 0.3),
+
+                selectedBorderColor: AppColors.darkGoldContainer.withValues(
+                  alpha: 0.25,
+                ),
+
+                textColor: AppColors.outline,
+
+                selectedTextColor: AppColors.darkGoldContainer,
+
+                iconColor: AppColors.outline,
+
+                selectedIconColor: AppColors.darkGoldContainer,
+
+                // ANIMATION
+                // animationDuration: const Duration(milliseconds: 180),
+
+                // pressedScale: 0.96,
+
+
+              ),
+
+              // SizedBox(height: AppSizes.space12),
+
+              // SELECTED CONTENT
+              _buildSelectedContent(),
+
+
+              
+  // BUILD TAB  SELECTED CONTENT
+  Widget _buildSelectedContent() {
+    switch (_selectedTab) {
+      case ChartTab.insights:
+        return const Center(child: Text('Insights Content'));
+
+      case ChartTab.rashis:
+        return const Center(child: Text('Rashis Content'));
+
+      case ChartTab.dasha:
+        return const Center(child: Text('Dasha Content'));
+
+      case ChartTab.nakshatra:
+        return const Center(child: Text('Nakshatra Content'));
+
+      case ChartTab.yogas:
+        return const Center(child: Text('Yogas Content'));
+    }
+  }
