@@ -67,11 +67,12 @@ dependencies:
   upgrader: ^13.7.0
 
   # FOR LOGINING WITH GOOGLE
-  google_sign_in: ^7.2.0
+  # google_sign_in: ^7.2.0
 
   # FOR LOGINING WITH APPLE
-  sign_in_with_apple: ^8.2.0
+  # sign_in_with_apple: ^8.2.0
 
+  # FOR ANIMATION
   lottie: ^3.8.2
 
   # FOR REVIEWING OF CONTENT RESPONSIVENESS
@@ -95,7 +96,16 @@ dev_dependencies:
 flutter_icons:
   android: true
   ios: true
-  image_path: "lib/assets/icon/icon.png"
+  image_path:
+    "lib/assets/icon/icon_light.png"
+
+    # iOS 18+ dark mode
+  image_path_ios_dark_transparent: "lib/assets/icon/icon_dark.png"
+
+  # Android adaptive icon
+  adaptive_icon_background: "#FBF6ED"
+  adaptive_icon_foreground: "lib/assets/icon/icon_light.png"
+  adaptive_icon_foreground_inset: 0
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
@@ -115,10 +125,11 @@ flutter:
   uses-material-design: true
 
   # To add assets to your application, add an assets section, like this:
-  # assets:
-  # - lib/assets/images/
-  # - lib/assets/svg/
-  # - lib/assets/lottiee/
+  assets:
+    - lib/assets/icon/
+    - lib/assets/images/
+    - lib/assets/svg/
+    - lib/assets/lottiee/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
@@ -131,17 +142,17 @@ flutter:
   # "family" key with the font family name, and a "fonts" key with a
   # list giving the asset and other descriptors for the font. For
   # example:
-  fonts:
-    - family: Schyler
-      fonts:
-        - asset: fonts/Schyler-Regular.ttf
-        - asset: fonts/Schyler-Italic.ttf
-          style: italic
-    - family: Trajan Pro
-      fonts:
-        - asset: fonts/TrajanPro.ttf
-        - asset: fonts/TrajanPro_Bold.ttf
-          weight: 700
+  # fonts:
+  #   - family: Schyler
+  #     fonts:
+  #       - asset: fonts/Schyler-Regular.ttf
+  #       - asset: fonts/Schyler-Italic.ttf
+  #         style: italic
+  #   - family: Trajan Pro
+  #     fonts:
+  #       - asset: fonts/TrajanPro.ttf
+  #       - asset: fonts/TrajanPro_Bold.ttf
+  #         weight: 700
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package

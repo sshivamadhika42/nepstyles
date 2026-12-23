@@ -1,6 +1,8 @@
 import 'package:go_router/go_router.dart';
 import 'package:nepstyles/app/routes/app_routes.dart';
 import 'package:nepstyles/app/shared/widgets/custom_app_snackbar_widget/custom_app_snackbar_service.dart';
+import 'package:nepstyles/feature/onboarding/onboarding_screen.dart';
+import 'package:nepstyles/feature/splash/splash_screen.dart';
 
 class AppRouter {
   AppRouter._();
@@ -12,18 +14,18 @@ class AppRouter {
 
     routes: [
       // SPLASH
-      // GoRoute(
-      //   path: AppRoutes.splashScreen,
-      //   name: '/splashScreen',
-      //   builder: (context, state) => const SplashScreen(),
-      // ),
+      GoRoute(
+        path: AppRoutes.splashScreen,
+        name: '/splashScreen',
+        builder: (context, state) => const SplashScreen(),
+      ),
 
       // // ONBOARDING SCREEN
-      // GoRoute(
-      //   path: AppRoutes.onboardingScreen,
-      //   name: '/onboardingScreen',
-      //   builder: (context, state) => const OnboardingScreen(),
-      // ),
+      GoRoute(
+        path: AppRoutes.onboardingScreen,
+        name: '/onboardingScreen',
+        builder: (context, state) => const OnboardingScreen(),
+      ),
 
       // // LOGIN SCREEN
       // GoRoute(
