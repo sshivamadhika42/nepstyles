@@ -18,6 +18,7 @@ class AppTextStyles {
   static const FontWeight semiBold = FontWeight.w600;
   static const FontWeight bold = FontWeight.w700;
   static const FontWeight extraBold = FontWeight.w800;
+  static const FontWeight extraXBold = FontWeight.w900;
 
   // DISPLAY
 
@@ -178,7 +179,7 @@ class AppTextStyles {
 
   static final TextStyle buttonSmall = TextStyle(
     fontFamily: bodyFont,
-    fontSize: AppSizes.captionMedium,
+    fontSize: AppSizes.bodySmall,
     fontWeight: medium,
     height: 1.35,
     letterSpacing: 0.1,
@@ -186,7 +187,7 @@ class AppTextStyles {
 
   static final TextStyle buttonMedium = TextStyle(
     fontFamily: bodyFont,
-    fontSize: AppSizes.labelMedium,
+    fontSize: AppSizes.bodyMedium,
     fontWeight: semiBold,
     height: 1.4,
     letterSpacing: 0.1,
@@ -194,7 +195,7 @@ class AppTextStyles {
 
   static final TextStyle buttonLarge = TextStyle(
     fontFamily: bodyFont,
-    fontSize: AppSizes.labelLarge,
+    fontSize: AppSizes.bodyLarge,
     fontWeight: semiBold,
     height: 1.4,
     letterSpacing: 0.1,

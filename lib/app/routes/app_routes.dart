@@ -5,8 +5,9 @@ class AppRoutes {
 
   static const String onboardingScreen = '/onboardingScreen';
 
-  static const String loginScreen = '/loginScreen';
+  static const String authLoginScreen = '/authLoginScreen';
+
+  static const String authSignupScreen = '/authSignupScreen';
 
   static const String bottomNavBarScreen = '/bottomNavBarScreen';
-
 }

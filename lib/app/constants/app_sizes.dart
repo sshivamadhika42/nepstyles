@@ -1,9 +1,7 @@
-
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AppSizes {
   AppSizes._();
-
 
   // TYPOGRAPHY SIZES
 
@@ -36,7 +34,6 @@ class AppSizes {
   static double get captionLarge => 12.sp;
   static double get captionMedium => 11.sp;
   static double get captionSmall => 10.sp;
-
 
   // PADDING
 

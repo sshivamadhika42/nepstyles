@@ -17,13 +17,13 @@ class CustomAuthFooterTextWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return RichText(
       textAlign: TextAlign.center,
       text: TextSpan(
         style: AppTextStyles.bodyMedium.copyWith(
-          color: colorScheme.onSurfaceVariant,
+          color: isDark ? AppColors.surface : AppColors.onSurface,
           fontWeight: FontWeight.w400,
         ),
         children: [
@@ -31,7 +31,7 @@ class CustomAuthFooterTextWidget extends StatelessWidget {
           TextSpan(
             text: actionText,
             style: AppTextStyles.bodyMedium.copyWith(
-              color: AppColors.maroon,
+              color: isDark ? AppColors.error : AppColors.maroon,
               fontWeight: FontWeight.w600,
             ),
             recognizer: TapGestureRecognizer()..onTap = onAction,

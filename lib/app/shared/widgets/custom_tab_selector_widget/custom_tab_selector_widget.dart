@@ -14,6 +14,7 @@ class CustomTabSelectorWidget<T> extends StatelessWidget {
   // Layout
   final EdgeInsetsGeometry? padding;
   final EdgeInsetsGeometry? tabPadding;
+  final EdgeInsetsGeometry? mainContainerPadding;
   final double? tabHeight;
   final double? tabWidth;
   final double? spacing;
@@ -31,6 +32,7 @@ class CustomTabSelectorWidget<T> extends StatelessWidget {
   // Shape
   final double? borderRadius;
   final double? borderWidth;
+  final Color? mainContainerColors;
   final Color? mainContainerBorderColor;
   final double? mainContainerBorderRadius;
 
@@ -71,6 +73,7 @@ class CustomTabSelectorWidget<T> extends StatelessWidget {
     // Layout
     this.padding,
     this.tabPadding,
+    this.mainContainerPadding,
     this.tabHeight,
     this.tabWidth,
     this.spacing,
@@ -88,6 +91,7 @@ class CustomTabSelectorWidget<T> extends StatelessWidget {
     // Shape
     this.borderRadius,
     this.borderWidth,
+    this.mainContainerColors,
     this.mainContainerBorderColor,
     this.mainContainerBorderRadius,
 
@@ -125,7 +129,9 @@ class CustomTabSelectorWidget<T> extends StatelessWidget {
       scrollDirection: Axis.horizontal,
       padding: padding,
       child: Container(
+        padding: mainContainerPadding ?? EdgeInsets.all(AppSizes.p0),
         decoration: BoxDecoration(
+          color: mainContainerColors,
           border: Border.all(
             width: AppSizes.thinStroke,
             color: mainContainerBorderColor ?? colorScheme.outline,
@@ -147,6 +153,8 @@ class CustomTabSelectorWidget<T> extends StatelessWidget {
 
                 // Layout
                 tabPadding: tabPadding,
+                mainContainerPadding: mainContainerPadding,
+
                 tabHeight: tabHeight,
                 tabWidth: tabWidth,
 
@@ -210,6 +218,7 @@ class _CustomTabItem<T> extends StatelessWidget {
 
   // Layout
   final EdgeInsetsGeometry? tabPadding;
+  final EdgeInsetsGeometry? mainContainerPadding;
   final double? tabHeight;
   final double? tabWidth;
 
@@ -261,6 +270,7 @@ class _CustomTabItem<T> extends StatelessWidget {
 
     // Layout
     required this.tabPadding,
+    required this.mainContainerPadding,
     required this.tabHeight,
     required this.tabWidth,
 

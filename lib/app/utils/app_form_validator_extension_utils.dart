@@ -27,6 +27,30 @@ extension FormValidatorExtension on String {
     return null;
   }
 
+  String? validateMobileNumber() {
+    if (trim().isEmpty) {
+      return 'Enter mobile number';
+    }
+
+    if (!RegExp(r'^[0-9]{10}$').hasMatch(trim())) {
+      return 'Enter a valid 10-digit mobile number';
+    }
+
+    return null;
+  }
+
+  String? validateOtp() {
+    if (trim().isEmpty) {
+      return 'Enter OTP';
+    }
+
+    if (!RegExp(r'^[0-9]{6}$').hasMatch(trim())) {
+      return 'Enter a valid 6-digit OTP';
+    }
+
+    return null;
+  }
+
   String? validatePassword() {
     if (isEmpty) {
       return 'Enter your password';
@@ -39,6 +63,14 @@ extension FormValidatorExtension on String {
     // if (!passwordRegExp.hasMatch(this)) {
     //   return 'Password must contain uppercase, lowercase, and number';
     // }
+
+    return null;
+  }
+
+  String? validateGender() {
+    if (trim().isEmpty) {
+      return 'Select your gender';
+    }
 
     return null;
   }

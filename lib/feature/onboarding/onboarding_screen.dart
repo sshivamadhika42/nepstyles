@@ -1,9 +1,11 @@
 import 'dart:async';
 
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nepstyles/app/constants/app_colors.dart';
 import 'package:nepstyles/app/constants/app_images.dart';
 import 'package:nepstyles/app/constants/app_sizes.dart';
+import 'package:nepstyles/app/routes/app_routes.dart';
 import 'package:nepstyles/app/theme/app_text_styles.dart';
 import 'package:nepstyles/app/theme/app_theme.dart';
 
@@ -17,12 +19,12 @@ class OnboardingScreen extends StatefulWidget {
 class _OnboardingScreenState extends State<OnboardingScreen> {
   static const _pages = [
     (
-      image: AppImages.logoDark,
+      // image: AppImages.logoDark,
       title: 'Style that feels like you',
       text: 'Curated fashion for every day and every celebration.',
     ),
     (
-      image: AppImages.logoDark,
+      // image: AppImages.logoDark,
       title: 'From wishlist to wardrobe',
       text: 'Save the pieces you love and shop when you are ready.',
     ),
@@ -55,10 +57,23 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  // void _goToLogin() {
-  //   _timer?.cancel();
-  //   // context.go('/login'); // apna login route yahan likhein
-  // }
+  void _handleButtonTap() {
+    if (_page < _pages.length - 1) {
+      // Skip to the last onboarding page.
+      _timer?.cancel();
+      _goTo(_pages.length - 1);
+      _startAutoSlide();
+    } else {
+      // Navigate to login screen.
+      _goToLogin();
+    }
+  }
+
+  void _goToLogin() {
+    _timer?.cancel();
+
+    context.go(AppRoutes.authLoginScreen);
+  }
 
   @override
   void dispose() {
@@ -74,10 +89,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final subColor = isDark
         ? AppColors.darkTextSecondary
         : AppColors.textSecondary;
-    final accent = isDark ? AppColors.roseGold : AppColors.burgundy;
+    final dotIndicatorColor = isDark ? AppColors.roseGold : AppColors.burgundy;
 
     return Scaffold(
-      backgroundColor: isDark ? AppColors.darkBackground : AppColors.background,
+      // backgroundColor: isDark ? AppColors.darkBackground : AppColors.background,
       body: SafeArea(
         child: Column(
           children: [
@@ -110,7 +125,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       child: Column(
                         children: [
                           Expanded(
-                            child: Image.asset(page.image, fit: BoxFit.contain),
+                            child: Image.asset(
+                              isDark ? AppImages.logoDark : AppImages.logoLight,
+
+                              fit: BoxFit.contain,
+                            ),
                           ),
                           SizedBox(height: AppSizes.space16),
                           Text(
@@ -125,7 +144,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             page.text,
                             textAlign: TextAlign.center,
                             style: AppTextStyles.captionLarge.copyWith(
-                              color: textColor,
+                              color: subColor,
                             ),
                           ),
                         ],
@@ -156,8 +175,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       height: AppSizes.h6,
                       decoration: BoxDecoration(
                         color: i == _page
-                            ? accent
-                            : accent.withValues(alpha: 0.25),
+                            ? dotIndicatorColor
+                            : dotIndicatorColor.withValues(alpha: 0.25),
                         borderRadius: BorderRadius.circular(AppSizes.radius4),
                       ),
                     ),
@@ -175,22 +194,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 AppSizes.p24,
               ),
               child: ElevatedButton(
-                onPressed: () {},
+                onPressed: _handleButtonTap,
                 style: AppTheme.light.elevatedButtonTheme.style?.copyWith(
                   elevation: WidgetStatePropertyAll(0),
-                  backgroundColor: WidgetStatePropertyAll(accent),
-                  foregroundColor: WidgetStatePropertyAll(
-                    isDark ? AppColors.darkWine : AppColors.white,
-                  ),
                   overlayColor: WidgetStatePropertyAll(Colors.transparent),
                 ),
-
                 child: Text(
-                  'GET STARTED',
-                  style: AppTextStyles.buttonLarge.copyWith(
-                    color: textColor,
-                    fontWeight: AppTextStyles.extraBold,
-                  ),
+                  _page == _pages.length - 1 ? 'GET STARTED' : 'SKIP',
+                  style: AppTextStyles.buttonLarge,
                 ),
               ),
             ),

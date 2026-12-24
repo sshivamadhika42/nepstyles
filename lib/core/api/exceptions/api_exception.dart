@@ -1,5 +1,3 @@
-
-
 import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -70,7 +68,7 @@ class ApiException implements Exception {
     final status = error.response?.statusCode ?? 500;
 
     if (status == 401 && context.mounted) {
-      context.pushReplacementNamed(AppRoutes.loginScreen);
+      context.pushReplacementNamed(AppRoutes.authLoginScreen);
     }
 
     return _getErrorMessage(
